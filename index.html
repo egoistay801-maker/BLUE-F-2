@@ -4,105 +4,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLUE-F 2 PRO</title>
+<title>BLUE-F 3.0 PRO</title>
 <style>
-body{margin:0;background:#020817;color:white;font-family:Arial}
-header{text-align:center;padding:22px;background:#061329;border-bottom:2px solid #087bff}
-.logo{font-size:28px;font-weight:bold;color:#168cff}
-nav{display:flex;gap:8px;padding:12px;background:#061329;overflow-x:auto}
-button{padding:12px;background:#0b2345;color:white;border:1px solid #087bff;border-radius:9px;cursor:pointer}
-main{max-width:1100px;margin:auto;padding:20px}
-.hero{min-height:400px;padding:25px;border:1px solid #087bff;border-radius:18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,#020817,transparent),url('./car-bg.png') center/cover no-repeat}
-h1,h2{color:#38a5ff}
-input{padding:14px;background:#07162b;color:white;border:1px solid #168cff;border-radius:9px;flex:1;min-width:0}
-form{display:flex;gap:8px;margin-top:15px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:15px}
-.card{padding:18px;background:#071a35;border:1px solid #0759a9;border-radius:12px}
-a{color:#70bdff;text-decoration:none}
+:root{--blue:#168cff;--dark:#020817;--panel:#091b35}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dark);color:white;font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:#061329;border-bottom:2px solid var(--blue)}
+.logo{font-size:30px;font-weight:bold;color:#38a5ff;letter-spacing:2px}
+.subtitle{color:#a8cfff;font-size:12px;margin-top:5px}
+nav{display:flex;gap:8px;padding:12px;background:#061329;overflow-x:auto;position:sticky;top:0;z-index:5}
+button{background:#0b2345;color:white;border:1px solid var(--blue);padding:12px;border-radius:10px;cursor:pointer}
+button:hover{background:#0759a9}
+main{max-width:1100px;margin:auto;padding:18px}
 .page{display:none}
 .page.active{display:block}
+.hero{min-height:390px;padding:24px;border:1px solid var(--blue);border-radius:18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,#020817,transparent 75%),url('./car-bg.png') center/cover no-repeat}
+h1,h2{color:#38a5ff}
+form{display:flex;gap:8px;margin-top:15px}
+input{min-width:0;flex:1;padding:14px;background:#07162b;color:white;border:1px solid var(--blue);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:15px}
+.card{padding:17px;background:var(--panel);border:1px solid #0759a9;border-radius:13px}
+.card h3{margin-top:0}
+a{color:#70bdff;text-decoration:none}
+a:hover{text-decoration:underline}
+.small{color:#9bb9d8;font-size:12px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;margin-top:8px;background:var(--panel);border-radius:9px}
+footer{text-align:center;padding:25px;color:#829ab8}
 </style>
 </head>
 <body>
-<header><div class="logo">BLUE-F 2 PRO 🔵</div></header>
+<header>
+<div class="logo">BLUE-F 3.0 PRO 🔵</div>
+<div class="subtitle">TU ESPACIO DIGITAL</div>
+</header>
+
 <nav>
 <button onclick="showPage('home')">Inicio</button>
-<button onclick="showPage('browser')">Navegador</button>
+<button onclick="showPage('browser')">Buscador</button>
 <button onclick="showPage('games')">Juegos</button>
 <button onclick="showPage('ai')">IA</button>
 <button onclick="showPage('videos')">Vídeos</button>
+<button onclick="showPage('favorites')">Favoritos</button>
+<button onclick="showPage('history')">Historial</button>
 <button onclick="showPage('settings')">Ajustes</button>
 </nav>
+
 <main>
-<div id="home" class="page active">
+<section id="home" class="page active">
 <div class="hero">
-<h1>BLUE-F 2 PRO</h1>
-<p>Explora, juega y descubre.</p>
+<h1>BLUE-F 3.0 PRO</h1>
+<p>Explora un mundo de posibilidades.</p>
 <form onsubmit="searchWeb(event)">
-<input placeholder="Buscar en Internet..." required>
+<input placeholder="¿Qué quieres buscar?" required>
 <button>Buscar</button>
 </form>
 </div>
 <h2>Accesos rápidos</h2>
-<div class="cards">
-<div class="card"><h3>🌐 Google</h3><a href="https://google.com" target="_blank">Abrir</a></div>
-<div class="card"><h3>▶ YouTube</h3><a href="https://youtube.com" target="_blank">Abrir</a></div>
-<div class="card"><h3>🎮 Roblox</h3><a href="https://roblox.com" target="_blank">Abrir</a></div>
-<div class="card"><h3>🤖 ChatGPT</h3><a href="https://chatgpt.com" target="_blank">Abrir</a></div>
-</div>
-</div>
-<div id="browser" class="page">
-<h2>Navegador BLUE-F</h2>
+<div class="cards" id="quick"></div>
+</section>
+
+<section id="browser" class="page">
+<h2>🔍 Buscador BLUE-F</h2>
+<p>Busca información en Internet.</p>
 <form onsubmit="searchWeb(event)">
-<input placeholder="Buscar o escribir dirección..." required>
-<button>Ir</button>
+<input placeholder="Buscar o escribir una dirección..." required>
+<button>Buscar</button>
 </form>
-</div>
-<div id="games" class="page">
-<h2>Zona de juegos</h2>
-<div class="cards">
-<div class="card"><h3>Roblox</h3><a href="https://roblox.com" target="_blank">Jugar</a></div>
-<div class="card"><h3>CrazyGames</h3><a href="https://crazygames.com" target="_blank">Jugar</a></div>
-<div class="card"><h3>Poki</h3><a href="https://poki.com" target="_blank">Jugar</a></div>
-</div>
-</div>
-<div id="ai" class="page">
-<h2>Inteligencia artificial</h2>
-<div class="cards">
-<div class="card"><h3>ChatGPT</h3><a href="https://chatgpt.com" target="_blank">Entrar</a></div>
-<div class="card"><h3>Gemini</h3><a href="https://gemini.google.com" target="_blank">Entrar</a></div>
-</div>
-</div>
-<div id="videos" class="page">
-<h2>Vídeos</h2>
-<div class="card"><a href="https://youtube.com" target="_blank">YouTube</a></div>
-</div>
-<div id="settings" class="page">
-<h2>Ajustes</h2>
+</section>
+
+<section id="games" class="page">
+<h2>🎮 Zona de juegos</h2>
+<div class="cards" id="gameCards"></div>
+</section>
+
+<section id="ai" class="page">
+<h2>🤖 Inteligencia artificial</h2>
+<div class="cards" id="aiCards"></div>
+</section>
+
+<section id="videos" class="page">
+<h2>▶ Vídeos</h2>
+<div class="cards" id="videoCards"></div>
+</section>
+
+<section id="favorites" class="page">
+<h2>⭐ Mis favoritos</h2>
+<div id="favoriteList"></div>
+</section>
+
+<section id="history" class="page">
+<h2>🕘 Historial</h2>
+<button onclick="clearHistory()">Borrar historial</button>
+<div id="historyList"></div>
+</section>
+
+<section id="settings" class="page">
+<h2>⚙ Ajustes</h2>
 <div class="card">
-<p>Las búsquedas de Google usan SafeSearch. Esto no elimina bloqueos de red ni sustituye un antivirus.</p>
-<p>BLUE-F 2 PRO · Versión 2.0</p>
+<h3>Seguridad</h3>
+<p>Las búsquedas usan Google SafeSearch.</p>
+<p>BLUE-F es un portal web: no desbloquea páginas restringidas ni cambia los controles de red o del dispositivo.</p>
 </div>
+<div class="card">
+<h3>Información</h3>
+<p>BLUE-F 3.0 PRO</p>
+<p class="small">Versión 3.0 · Diseño azul</p>
 </div>
+</section>
 </main>
+
+<footer>BLUE-F 3.0 PRO · Explora con responsabilidad 🔵</footer>
+
 <script>
+const sites={
+quick:[
+["Google","https://google.com","🌐"],
+["YouTube","https://youtube.com","▶️"],
+["Roblox","https://roblox.com","🎮"],
+["ChatGPT","https://chatgpt.com","🤖"]
+],
+games:[
+["Roblox","https://roblox.com","🎮"],
+["CrazyGames","https://crazygames.com","🕹️"],
+["Poki","https://poki.com","🎯"]
+],
+ai:[
+["ChatGPT","https://chatgpt.com","🤖"],
+["Gemini","https://gemini.google.com","✨"],
+["Microsoft Copilot","https://copilot.microsoft.com","💡"]
+],
+videos:[
+["YouTube","https://youtube.com","▶️"],
+["YouTube Shorts","https://youtube.com/shorts","📱"]
+]
+};
+
+let favorites=JSON.parse(localStorage.getItem("blueFavorites")||"[]");
+let history=JSON.parse(localStorage.getItem("blueHistory")||"[]");
+
 function showPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
 window.scrollTo(0,0);
+if(id==="favorites")renderFavorites();
+if(id==="history")renderHistory();
 }
+
+function makeCards(id,items){
+document.getElementById(id).innerHTML=items.map(s=>
+`<div class="card">
+<h3>${s[2]} ${s[0]}</h3>
+<p><a href="${s[1]}" target="_blank" rel="noopener noreferrer" onclick="addHistory('${s[0]}')">Abrir</a></p>
+<button onclick="addFavorite('${s[0]}','${s[1]}')">⭐ Favorito</button>
+</div>`).join("");
+}
+
+function addHistory(value){
+history.unshift(value+" · "+new Date().toLocaleString());
+history=history.slice(0,50);
+localStorage.setItem("blueHistory",JSON.stringify(history));
+}
+
+function addFavorite(name,url){
+if(!favorites.some(f=>f.url===url)){
+favorites.push({name,url});
+localStorage.setItem("blueFavorites",JSON.stringify(favorites));
+}
+alert("Añadido a favoritos");
+}
+
+function renderFavorites(){
+document.getElementById("favoriteList").innerHTML=favorites.length?
+favorites.map(f=>`<div class="item"><a href="${f.url}" target="_blank" rel="noopener noreferrer">${f.name}</a><button onclick="removeFavorite('${f.url}')">Quitar</button></div>`).join("")
+:"Todavía no tienes favoritos.";
+}
+
+function removeFavorite(url){
+favorites=favorites.filter(f=>f.url!==url);
+localStorage.setItem("blueFavorites",JSON.stringify(favorites));
+renderFavorites();
+}
+
+function renderHistory(){
+document.getElementById("historyList").innerHTML=history.length?
+history.map(h=>`<div class="item">${h}</div>`).join("")
+:"Todavía no hay búsquedas.";
+}
+
+function clearHistory(){
+history=[];
+localStorage.setItem("blueHistory","[]");
+renderHistory();
+}
+
 function searchWeb(event){
 event.preventDefault();
-let q=event.target.querySelector('input').value.trim();
+const q=event.target.querySelector("input").value.trim();
 if(!q)return;
-if(/^https?:\/\//i.test(q)){
-window.open(q,'_blank','noopener,noreferrer');
-}else if(/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(q)){
-window.open('https://'+q,'_blank','noopener,noreferrer');
-}else{
-window.open('https://www.google.com/search?safe=active&q='+encodeURIComponent(q),'_blank','noopener,noreferrer');
+addHistory(q);
+let url;
+if(/^https?:\/\//i.test(q))url=q;
+else if(/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(q))url="https://"+q;
+else url="https://www.google.com/search?safe=active&q="+encodeURIComponent(q);
+window.open(url,"_blank","noopener,noreferrer");
 }
-}
+
+makeCards("quick",sites.quick);
+makeCards("gameCards",sites.games);
+makeCards("aiCards",sites.ai);
+makeCards("videoCards",sites.videos);
 </script>
 </body>
 </html>
