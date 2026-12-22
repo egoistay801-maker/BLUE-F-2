@@ -1,139 +1,107 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLUE-F 2</title>
+<title>BLUE-F 2 PRO</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#080d18;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#101a2b;
- padding:20px;
- text-align:center;
- border-bottom:1px solid #263b59;
-}
-header h1{color:#42a5ff;margin:0}
-nav{
- display:flex;
- gap:10px;
- justify-content:center;
- flex-wrap:wrap;
- padding:15px;
- background:#0c1423;
-}
-button{
- background:#172943;
- color:white;
- border:1px solid #315477;
- padding:12px 18px;
- border-radius:9px;
- cursor:pointer;
-}
-button:hover{background:#1764a5}
-main{padding:20px;max-width:1000px;margin:auto}
-.panel{
- background:#101a2b;
- padding:20px;
- border-radius:14px;
- margin-bottom:18px;
- border:1px solid #243b58;
-}
-input{
- width:100%;
- padding:14px;
- border-radius:8px;
- border:1px solid #315477;
- background:#081323;
- color:white;
- margin:10px 0;
-}
-iframe{
- width:100%;
- height:480px;
- background:white;
- border:0;
- border-radius:10px;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
- gap:12px;
-}
-.hidden{display:none}
-footer{text-align:center;color:#8495aa;padding:20px}
+body{margin:0;background:#020817;color:white;font-family:Arial}
+header{text-align:center;padding:22px;background:#061329;border-bottom:2px solid #087bff}
+.logo{font-size:28px;font-weight:bold;color:#168cff}
+nav{display:flex;gap:8px;padding:12px;background:#061329;overflow-x:auto}
+button{padding:12px;background:#0b2345;color:white;border:1px solid #087bff;border-radius:9px;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:20px}
+.hero{min-height:400px;padding:25px;border:1px solid #087bff;border-radius:18px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,#020817,transparent),url('./car-bg.png') center/cover no-repeat}
+h1,h2{color:#38a5ff}
+input{padding:14px;background:#07162b;color:white;border:1px solid #168cff;border-radius:9px;flex:1;min-width:0}
+form{display:flex;gap:8px;margin-top:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:15px}
+.card{padding:18px;background:#071a35;border:1px solid #0759a9;border-radius:12px}
+a{color:#70bdff;text-decoration:none}
+.page{display:none}
+.page.active{display:block}
 </style>
 </head>
 <body>
-
-<header>
-<h1>BLUE-F 2</h1>
-<p>Tu centro de entretenimiento digital</p>
-</header>
-
+<header><div class="logo">BLUE-F 2 PRO 🔵</div></header>
 <nav>
-<button onclick="show('home')">Inicio</button>
-<button onclick="show('browser')">Navegador</button>
-<button onclick="show('games')">Juegos</button>
-<button onclick="show('ai')">Inteligencia artificial</button>
-<button onclick="show('videos')">Vídeos</button>
+<button onclick="showPage('home')">Inicio</button>
+<button onclick="showPage('browser')">Navegador</button>
+<button onclick="showPage('games')">Juegos</button>
+<button onclick="showPage('ai')">IA</button>
+<button onclick="showPage('videos')">Vídeos</button>
+<button onclick="showPage('settings')">Ajustes</button>
 </nav>
-
 <main>
-<section id="home" class="panel">
-<h2>Bienvenido a BLUE-F 2</h2>
-<p>Explora tu centro digital desde un solo lugar.</p>
-<div class="grid">
-<button onclick="show('browser')">🌐 Navegador</button>
-<button onclick="show('games')">🎮 Juegos</button>
-<button onclick="show('ai')">🤖 IA</button>
-<button onclick="show('videos')">🎬 Vídeos</button>
+<div id="home" class="page active">
+<div class="hero">
+<h1>BLUE-F 2 PRO</h1>
+<p>Explora, juega y descubre.</p>
+<form onsubmit="searchWeb(event)">
+<input placeholder="Buscar en Internet..." required>
+<button>Buscar</button>
+</form>
 </div>
-</section>
-
-<section id="browser" class="panel hidden">
-<h2>🌐 Navegador</h2>
-<input id="url" placeholder="Escribe una dirección web">
-<button onclick="openSite()">Abrir página</button>
-<p id="notice"></p>
-</section>
-
-<section id="games" class="panel hidden">
-<h2>🎮 Juegos</h2>
-<p>Busca juegos web disponibles.</p>
-<button onclick="window.open('https://www.crazygames.com','_blank')">CrazyGames</button>
-<button onclick="window.open('https://www.crazygames.com/es','_blank')">CrazyGames ES</button>
-</section>
-
-<section id="ai" class="panel hidden">
-<h2>🤖 Inteligencia artificial</h2>
-<button onclick="window.open('https://chatgpt.com','_blank')">ChatGPT</button>
-<button onclick="window.open('https://gemini.google.com','_blank')">Google Gemini</button>
-</section>
-
-<section id="videos" class="panel hidden">
-<h2>🎬 Vídeos</h2>
-<button onclick="window.open('https://www.youtube.com','_blank')">YouTube</button>
-</section>
+<h2>Accesos rápidos</h2>
+<div class="cards">
+<div class="card"><h3>🌐 Google</h3><a href="https://google.com" target="_blank">Abrir</a></div>
+<div class="card"><h3>▶ YouTube</h3><a href="https://youtube.com" target="_blank">Abrir</a></div>
+<div class="card"><h3>🎮 Roblox</h3><a href="https://roblox.com" target="_blank">Abrir</a></div>
+<div class="card"><h3>🤖 ChatGPT</h3><a href="https://chatgpt.com" target="_blank">Abrir</a></div>
+</div>
+</div>
+<div id="browser" class="page">
+<h2>Navegador BLUE-F</h2>
+<form onsubmit="searchWeb(event)">
+<input placeholder="Buscar o escribir dirección..." required>
+<button>Ir</button>
+</form>
+</div>
+<div id="games" class="page">
+<h2>Zona de juegos</h2>
+<div class="cards">
+<div class="card"><h3>Roblox</h3><a href="https://roblox.com" target="_blank">Jugar</a></div>
+<div class="card"><h3>CrazyGames</h3><a href="https://crazygames.com" target="_blank">Jugar</a></div>
+<div class="card"><h3>Poki</h3><a href="https://poki.com" target="_blank">Jugar</a></div>
+</div>
+</div>
+<div id="ai" class="page">
+<h2>Inteligencia artificial</h2>
+<div class="cards">
+<div class="card"><h3>ChatGPT</h3><a href="https://chatgpt.com" target="_blank">Entrar</a></div>
+<div class="card"><h3>Gemini</h3><a href="https://gemini.google.com" target="_blank">Entrar</a></div>
+</div>
+</div>
+<div id="videos" class="page">
+<h2>Vídeos</h2>
+<div class="card"><a href="https://youtube.com" target="_blank">YouTube</a></div>
+</div>
+<div id="settings" class="page">
+<h2>Ajustes</h2>
+<div class="card">
+<p>Las búsquedas de Google usan SafeSearch. Esto no elimina bloqueos de red ni sustituye un antivirus.</p>
+<p>BLUE-F 2 PRO · Versión 2.0</p>
+</div>
+</div>
 </main>
-
-<footer>BLUE-F 2 © 2026</footer>
-
 <script>
-function show(id){
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
 }
-function openSite(){
- let value=document.getElementById('url').value.trim();
- if(!value)return;
- if(!/^https?:\/\//i.test(value))value='https://'+value;
- window.open(value,'_blank');
+function searchWeb(event){
+event.preventDefault();
+let q=event.target.querySelector('input').value.trim();
+if(!q)return;
+if(/^https?:\/\//i.test(q)){
+window.open(q,'_blank','noopener,noreferrer');
+}else if(/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(q)){
+window.open('https://'+q,'_blank','noopener,noreferrer');
+}else{
+window.open('https://www.google.com/search?safe=active&q='+encodeURIComponent(q),'_blank','noopener,noreferrer');
+}
 }
 </script>
 </body>
