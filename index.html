@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLUE-F 2</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080d18;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#101a2b;
+ padding:20px;
+ text-align:center;
+ border-bottom:1px solid #263b59;
+}
+header h1{color:#42a5ff;margin:0}
+nav{
+ display:flex;
+ gap:10px;
+ justify-content:center;
+ flex-wrap:wrap;
+ padding:15px;
+ background:#0c1423;
+}
+button{
+ background:#172943;
+ color:white;
+ border:1px solid #315477;
+ padding:12px 18px;
+ border-radius:9px;
+ cursor:pointer;
+}
+button:hover{background:#1764a5}
+main{padding:20px;max-width:1000px;margin:auto}
+.panel{
+ background:#101a2b;
+ padding:20px;
+ border-radius:14px;
+ margin-bottom:18px;
+ border:1px solid #243b58;
+}
+input{
+ width:100%;
+ padding:14px;
+ border-radius:8px;
+ border:1px solid #315477;
+ background:#081323;
+ color:white;
+ margin:10px 0;
+}
+iframe{
+ width:100%;
+ height:480px;
+ background:white;
+ border:0;
+ border-radius:10px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:12px;
+}
+.hidden{display:none}
+footer{text-align:center;color:#8495aa;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BLUE-F 2</h1>
+<p>Tu centro de entretenimiento digital</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Inicio</button>
+<button onclick="show('browser')">Navegador</button>
+<button onclick="show('games')">Juegos</button>
+<button onclick="show('ai')">Inteligencia artificial</button>
+<button onclick="show('videos')">Vídeos</button>
+</nav>
+
+<main>
+<section id="home" class="panel">
+<h2>Bienvenido a BLUE-F 2</h2>
+<p>Explora tu centro digital desde un solo lugar.</p>
+<div class="grid">
+<button onclick="show('browser')">🌐 Navegador</button>
+<button onclick="show('games')">🎮 Juegos</button>
+<button onclick="show('ai')">🤖 IA</button>
+<button onclick="show('videos')">🎬 Vídeos</button>
+</div>
+</section>
+
+<section id="browser" class="panel hidden">
+<h2>🌐 Navegador</h2>
+<input id="url" placeholder="Escribe una dirección web">
+<button onclick="openSite()">Abrir página</button>
+<p id="notice"></p>
+</section>
+
+<section id="games" class="panel hidden">
+<h2>🎮 Juegos</h2>
+<p>Busca juegos web disponibles.</p>
+<button onclick="window.open('https://www.crazygames.com','_blank')">CrazyGames</button>
+<button onclick="window.open('https://www.crazygames.com/es','_blank')">CrazyGames ES</button>
+</section>
+
+<section id="ai" class="panel hidden">
+<h2>🤖 Inteligencia artificial</h2>
+<button onclick="window.open('https://chatgpt.com','_blank')">ChatGPT</button>
+<button onclick="window.open('https://gemini.google.com','_blank')">Google Gemini</button>
+</section>
+
+<section id="videos" class="panel hidden">
+<h2>🎬 Vídeos</h2>
+<button onclick="window.open('https://www.youtube.com','_blank')">YouTube</button>
+</section>
+</main>
+
+<footer>BLUE-F 2 © 2026</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+function openSite(){
+ let value=document.getElementById('url').value.trim();
+ if(!value)return;
+ if(!/^https?:\/\//i.test(value))value='https://'+value;
+ window.open(value,'_blank');
+}
+</script>
+</body>
+</html>
